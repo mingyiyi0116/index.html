@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>愚人节 · 游戏大厅</title>
+    <style>
+        body{
+            background-image: url(../img/c719e8059f8ca043c02434d3596e68c9_720.jpg);
+            background-repeat: no-repeat;
+            background-size: cover;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            font-family: "Microsoft YaHei", sans-serif;
+        }
+        #box{
+            background-color: rgba(255, 255, 255, 0.85);
+            width: 340px;
+            padding: 40px 50px;
+            margin: 20px;
+            border: 10px solid #ffc0cb;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 0 20px rgba(255, 182, 193, 0.5);
+        }
+        input, select{
+            width: 100%;
+            height: 40px;
+            margin: 10px 0;
+            padding: 0 10px;
+            border: 1px solid #ffc0cb;
+            border-radius: 8px;
+            outline: none;
+            box-sizing: border-box;
+            font-size: 14px;
+        }
+        input:focus, select:focus{
+            border-color: #ff9aa2;
+            box-shadow: 0 0 5px rgba(255, 154, 162, 0.3);
+        }
+        button{
+            width: 48%;
+            height: 40px;
+            margin-top: 15px;
+            background-color: #ff9aa2;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        button:hover{
+            background-color: #ff7b86;
+            transform: scale(1.02);
+        }
+        .btn-group{
+            display: flex;
+            justify-content: space-between;
+            gap: 4%;
+        }
+        .full-btn{
+            width: 100% !important;
+            margin: 8px 0;
+        }
+        h2{
+            margin-top: 0;
+            color: #ff6b77;
+            font-weight: 500;
+            margin-bottom: 25px;
+        }
+        .toggle{
+            margin-top: 20px;
+            font-size: 14px;
+            color: #666;
+        }
+        .toggle a{
+            color: #ff6b77;
+            text-decoration: none;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .form-item{
+            text-align: left;
+            margin: 15px 0;
+        }
+        .form-item label{
+            display: block;
+            margin-bottom: 5px;
+            color: #333;
+            font-size: 14px;
+        }
+        .form-item .tip{
+            font-size: 12px;
+            color: #666;
+            margin-top: 2px;
+        }
+        #register, #hall, #game1, #game2, #game3, #game4{
+            display: none;
+        }
+        .april-tip{
+            color: #ff6b77;
+            font-size:12px;
+            margin-bottom:10px;
+        }
+        #result{
+            font-size:16px;
+            color:#ff6b77;
+            margin:15px 0;
+            font-weight:bold;
+        }
+        .back{
+            background:#ccc !important;
+            color:#333 !important;
+        }
+    </style>
+</head>
+<body>
+    <div id="box">
+        <div class="april-tip">📅 愚人节快乐 </div>
+
+        <!-- 登录 -->
+        <div id="login">
+            <h2>猜你想玩</h2>
+            <form id="loginForm">
+                <div class="form-item">
+                    <label>你的名字 <span style="color:red;">*</span></label>
+                    <input type="text" placeholder="请输入你的名字" name="username" required>
+                </div>
+                <div class="form-item">
+                    <label>我们的关系 <span style="color:red;">*</span></label>
+                    <select name="relation" required>
+                        <option value="亲友">亲友</option>
+                        <option value="同学">同学</option>
+                        <option value="师生">师生</option>
+                    </select>
+                </div>
+                <div class="btn-group">
+                    <button type="submit">进入游戏</button>
+                    <button type="reset">重置</button>
+                </div>
+            </form>
+            <div class="toggle">
+                没有账号？<a onclick="show('register')">立即注册</a>
+            </div>
+        </div>
+
+        <!-- 注册 -->
+        <div id="register">
+            <h2>用户注册</h2>
+            <form id="regForm">
+                <div class="form-item">
+                    <label>用户名 <span style="color:red;">*</span></label>
+                    <input type="text" placeholder="请输入11位手机号或邮箱" name="username" required>
+                    <div class="tip">用户名是11位手机号或电子邮箱</div>
+                </div>
+                <div class="form-item">
+                    <label>邮箱 <span style="color:red;">*</span></label>
+                    <input type="email" placeholder="请输入常用邮箱" name="email" required>
+                </div>
+                <div class="form-item">
+                    <label>手机号</label>
+                    <input type="text" placeholder="请输入11位手机号" name="phone" pattern="\d{11}">
+                    <div class="tip">选填，格式：11位数字</div>
+                </div>
+                <div class="form-item">
+                    <label>密码 <span style="color:red;">*</span></label>
+                    <input type="password" placeholder="6-20位密码" name="password" required minlength="6" maxlength="20">
+                </div>
+                <div class="form-item">
+                    <label>确认密码 <span style="color:red;">*</span></label>
+                    <input type="password" placeholder="再次输入密码" name="repassword" required>
+                </div>
+                <div class="btn-group">
+                    <button type="submit">注册账号</button>
+                    <button type="reset">重置填写</button>
+                </div>
+            </form>
+            <div class="toggle">
+                已有账号？<a onclick="show('login')">返回登录</a>
+            </div>
+        </div>
+
+        <!-- 游戏大厅 -->
+        <div id="hall">
+            <h2>🎪 愚人节游戏大厅</h2>
+            <button class="full-btn" onclick="show('game1')">① 猜数字</button>
+            <button class="full-btn" onclick="show('game2')">② 石头剪刀布</button>
+            <button class="full-btn" onclick="show('game3')">③ 幸运大转盘</button>
+            <button class="full-btn" onclick="show('game4')">④ 整蛊点一点</button>
+            <button class="full-btn back" onclick="show('login')">返回登录</button>
+        </div>
+
+        <!-- 游戏1：猜数字 -->
+        <div id="game1">
+            <h2>🔢 猜数字</h2>
+            <div id="result">1~100，开始猜吧</div>
+            <div class="form-item">
+                <input type="number" id="guess" min="1" max="100" placeholder="输入数字">
+            </div>
+            <div class="btn-group">
+                <button onclick="checkNum()">猜一下</button>
+                <button onclick="initNum()">重新开始</button>
+            </div>
+            <button class="full-btn back" onclick="show('hall')">返回大厅</button>
+        </div>
+
+        <!-- 游戏2：石头剪刀布 -->
+        <div id="game2">
+            <h2>✊✋✌ 石头剪刀布</h2>
+            <div id="result2">请出拳</div>
+            <div class="btn-group">
+                <button onclick="play(0)">✊ 石头</button>
+                <button onclick="play(1)">✋ 布</button>
+            </div>
+            <div class="btn-group">
+                <button onclick="play(2)">✌ 剪刀</button>
+                <button onclick="initNum()">重置</button>
+            </div>
+            <button class="full-btn back" onclick="show('hall')">返回大厅</button>
+        </div>
+
+        <!-- 游戏3：幸运转盘 -->
+        <div id="game3">
+            <h2>🎡 愚人节大转盘</h2>
+            <div id="result3">点击开始抽奖</div>
+            <button class="full-btn" onclick="lucky()">开始转动</button>
+            <button class="full-btn back" onclick="show('hall')">返回大厅</button>
+        </div>
+
+        <!-- 游戏4：整蛊点按钮 -->
+        <div id="game4">
+            <h2>🤡 整蛊点一点</h2>
+            <div id="result4">找到真按钮才能得分</div>
+            <div id="fakeBox"></div>
+            <button class="full-btn back" onclick="show('hall')">返回大厅</button>
+        </div>
+    </div>
+
+    <script>
+        let targetNum, count;
+        let prize = ["一等奖", "二等奖", "三等奖"];
+
+        // 统一切换面板
+        function show(id) {
+            document.querySelectorAll('#box > div').forEach(el => el.style.display = 'none');
+            document.getElementById(id).style.display = 'block';
+        }
+
+        // 登录
+        document.getElementById('loginForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+            alert(`欢迎你，${this.username.value}！游戏大厅开启～`);
+            show('hall');
+        });
+
+        // 注册
+        document.getElementById('regForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+            if (this.password.value !== this.repassword.value) {
+                alert('两次密码不一致哦！'); return;
+            }
+            alert('注册成功！愚人节快乐～');
+            show('login');
+        });
+
+        // ========== 游戏1：猜数字 ==========
+        function initNum() {
+            targetNum = Math.floor(Math.random() * 100) + 1;
+            count = 0;
+            document.getElementById('result').innerText = "已生成1~100数字";
+        }
+        function checkNum() {
+            let g = parseInt(document.getElementById('guess').value);
+            count++;
+            if (g > targetNum) document.getElementById('result').innerText = "❌ 大了，第" + count + "次";
+            else if (g < targetNum) document.getElementById('result').innerText = "❌ 小了，第" + count + "次";
+            else {
+                document.getElementById('result').innerText = "🎉 猜对了！" + count + "次";
+                initNum();
+            }
+        }
+
+        // ========== 游戏2：石头剪刀布（强制必输） ==========
+        function play(me) {
+            let ai;
+            if(me == 0) ai = 1;    // 你出石头 → 电脑出布
+            else if(me == 1) ai = 2;// 你出布 → 电脑出剪刀
+            else ai = 0;            // 你出剪刀 → 电脑出石头
+            
+            let str = ["✊石头", "✋布", "✌剪刀"];
+            let res = "🤡 你输了～愚人节快乐";
+            document.getElementById('result2').innerText = `你：${str[me]}  电脑：${str[ai]}\n${res}`;
+        }
+
+        // ========== 游戏3：幸运转盘（只出一二三等奖+截图提示） ==========
+        function lucky() {
+            let p = prize[Math.floor(Math.random() * prize.length)];
+            document.getElementById('result3').innerText = "🎯 恭喜你获得：" + p + "\n📸 请截图保存领奖！";
+        }
+
+        // ========== 游戏4：整蛊按钮 ==========
+        function initFake() {
+            let box = document.getElementById('fakeBox');
+            box.innerHTML = '';
+            let real = Math.floor(Math.random() * 3);
+            for (let i = 0; i < 3; i++) {
+                let btn = document.createElement('button');
+                btn.className = "full-btn";
+                btn.innerText = i == real ? "点我得分" : "点我试试";
+                btn.onclick = () => {
+                    if (i == real) alert("🎉 厉害！你找到了");
+                    else alert("🤡 愚人节快乐！被骗啦");
+                    initFake();
+                };
+                box.appendChild(btn);
+            }
+        }
+
+        // 初始化
+        initNum();
+        initFake();
+    </script>
+</body>
+</html>
